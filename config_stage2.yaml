@@ -1,0 +1,41 @@
+# config_stage2.yaml — Stage 2: Biom-Conditioned Predictor
+
+# ── data ──────────────────────────────────────────────────────
+data:
+  data_root      : "/home/xu/project/jepa_skeleton/data"
+  biom_root      : "./biom_features"      # output of extract_biom.py
+  history_frames : 28                     # 1.5s of skeleton history
+  future_frames  : 30                     # 1.5s of future biom to predict
+  stride         : 10
+  num_workers    : 4
+
+# ── model (must match stage-1 config) ─────────────────────────
+model:
+  patch_size  : 1
+  d_model     : 512
+  nhead       : 8
+  enc_layers  : 6        # must match stage-1
+  pred_dim    : 256      # predictor internal width
+  pred_nhead  : 4
+  pred_layers : 4
+
+# ── training ──────────────────────────────────────────────────
+train:
+  epochs        : 50
+  batch_size    : 128
+  lr            : 0.0001
+  weight_decay  : 0.0001
+  warmup_epochs : 3
+  val_every     : 5
+  seed          : 42
+
+# ── logging ───────────────────────────────────────────────────
+log:
+  output_dir    : "./runs_stage2_onlypredict_new_loss_new_s1"
+  stage1_ckpt   : "./runs/best.pt"    # stage-1 checkpoint
+  # resume        : "/home/xu/project/jepa_skeleton/runs_stage2_onlypredict2/baseline/best_baseline.pt"
+  wandb_project : "skeleton-jepa-stage2_onlypredict_new_loss_new_s1"
+  wandb_run     : null
+  wandb_offline : false
+
+  # resume : "./runs_stage2_onlypredict/baseline/baseline_epoch_009.pt"

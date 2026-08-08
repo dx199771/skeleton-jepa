@@ -1,0 +1,39 @@
+# config_ntu.yaml — Skeleton JEPA on NTU60 XSub
+
+data:
+  npz_path    : "/mnt/welles/scratch/xu/NTU60_XSub.npz"
+  window_size : 60       # 3s @ 20fps
+  stride      : 30
+  num_workers : 4
+
+model:
+  input_dim   : 75       # 25 joints x 3
+  patch_size  : 1        # one token per frame
+  d_model     : 256      # small model for 75-dim input
+  nhead       : 4
+  enc_layers  : 4
+  pred_dim    : 64
+  pred_layers : 2
+  dropout     : 0.3
+  mask_ratio      : 0.5
+  joint_mask_ratio: 0.3    # zero out 30% of joints = ~7-8 joints
+  n_joints        : 25
+  ema_momentum: 0.996
+  reg_weight  : 0.1
+
+train:
+  epochs        : 50
+  batch_size    : 128
+  lr            : 0.0001
+  weight_decay  : 0.0001
+  warmup_epochs : 5
+  val_every     : 2
+  probe_every   : 10
+  seed          : 42
+
+log:
+  output_dir    : "./runs_ntu/dualmask"
+  wandb_project : "skeleton-jepa-ntu"
+  wandb_run     : null
+  wandb_offline : false
+  resume        : null

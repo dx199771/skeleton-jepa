@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(xargs ls)",
+      "Bash(python3 -)",
+      "Bash(python3 -m py_compile vis_stage2.py)",
+      "Bash(python3 vis_stage2.py --config config_stage2.yaml --ckpt runs_stage2/best_stage2.pt --clip 013022 --out_dir /tmp/claude-1009/-home-xu-project-jepa-skeleton/27d63841-9a59-4784-a1a5-2b72a0990c9c/scratchpad/vis_debug)"
+    ]
+  }
+}

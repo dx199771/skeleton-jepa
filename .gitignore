@@ -1,0 +1,25 @@
+cat > .gitignore << 'EOF'
+# checkpoints
+runs/
+runs_ntu/
+*.pt
+*.pth
+
+# data
+data/
+biom_features/
+*.npz
+*.npy
+
+# python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# wandb
+wandb/
+
+# logs
+logs/
+*.log
+EOF

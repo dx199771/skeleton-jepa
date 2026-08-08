@@ -1,0 +1,58 @@
+# config_ntu_sjepa_pure.yaml — Pure S-JEPA matching paper (ECCV 2024)
+# Paper hyperparameters (Section 4.2):
+#   Encoder : Le=8, Ce=256, nhead=8, ffn=1024
+#   Predictor: Lp=5, Cp=256, nhead=8, ffn=1024
+#   Segment length l=4, T=120, mask ratio r=0.9
+#   1200 epochs, batch=256, AdamW lr=1e-3→5e-4, wd=0.05
+#   EMA λ: 0.9999→1.0 cosine, centering β=0.9
+#   τp=0.1, τt=0.06
+
+data:
+  npz_path    : "/mnt/welles/scratch/xu/NTU60_XSub.npz"
+  window_size : 60       # dataloader window (will be trimmed/resized to 120)
+  stride      : 30
+  num_workers : 4
+
+model:
+  n_joints    : 25
+  target_T    : 120      # resize all clips to 120 frames
+  segment_len : 4        # l=4, Te=120/4=30 segments
+  # encoder
+  Ce          : 256
+  nhead_enc   : 8
+  Le          : 8
+  ffn_enc     : 1024
+  # predictor
+  Cp          : 256
+  nhead_pred  : 8
+  Lp          : 5
+  ffn_pred    : 1024
+  # masking
+  mask_ratio  : 0.9      # paper uses 0.9! (mask 90% of joints)
+  # loss
+  tau_p       : 0.1
+  tau_t       : 0.06
+  # centering
+  centering_beta : 0.9
+  # EMA (cosine schedule from ema_start to ema_end)
+  ema_start   : 0.9999
+  ema_end     : 1.0
+  dropout     : 0.0
+
+train:
+  epochs        : 200    # paper uses 1200 (reduce for quick test)
+  batch_size    : 128    # paper uses 256
+  lr_max        : 0.001  # paper: warmup to 1e-3
+  lr_min        : 0.0005 # paper: decay to 5e-4
+  weight_decay  : 0.05
+  warmup_epochs : 20     # paper: 20 warmup epochs
+  val_every     : 5
+  probe_every   : 50     # quick probe every 50 epochs
+  seed          : 42
+
+log:
+  output_dir    : "./runs_ntu/sjepa_pure"
+  wandb_project : "skeleton-jepa-ntu"
+  wandb_run     : "sjepa-pure"
+  wandb_offline : false
+  resume        : null

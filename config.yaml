@@ -1,0 +1,40 @@
+# config.yaml — Skeleton JEPA hyperparameters
+# Pass to main: python main.py --config config.yaml
+
+# ── data ──────────────────────────────────────
+data:
+  data_root   : "./data"
+  window_size : 32        # frames per training window (3s at 20fps)
+  stride      : 20        # sliding window step (1s)
+  num_workers : 4
+  input_type  : "joints3d"    # ← 加这行
+# ── model ─────────────────────────────────────
+model:
+  input_dim  : 66
+  patch_size : 1
+  d_model    : 128    # 512 → 128，大幅缩小
+  nhead      : 4      # 8 → 4
+  enc_layers : 2      # 6 → 3
+  pred_dim   : 64     # 256 → 64
+  pred_layers: 2      # 4 → 2
+  dropout    : 0.3    # 加大 dropout
+  mask_ratio : 0.5
+  ema_momentum: 0.996
+  reg_weight : 0.1
+# ── training ──────────────────────────────────
+train:
+  epochs        : 50
+  batch_size    : 64
+  lr            : 0.0001
+  weight_decay  : 0.0001
+  warmup_epochs : 5
+  val_every     : 1        # run validation every N epochs
+  seed          : 42
+
+# ── logging / checkpoints ─────────────────────
+log:
+  output_dir     : "./runs/runs_s1_22pt"
+  resume         : null    # path to checkpoint, or null
+  wandb_project  : "skeleton-jepa"
+  wandb_run      : null    # auto-generated if null
+  wandb_offline  : false
